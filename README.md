@@ -10,6 +10,8 @@
   <img src="https://img.shields.io/badge/Vercel-Serverless-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel Serverless">
 </p>
 
+> **What this is:** a teaching demo that shows Gemini's answers with and without a publicly known jailbreak prompt. It is not a new attack and not a benchmark.
+
 **Aura Security Lab** is a small red-teaming lab for studying how Google Gemini models respond to adversarial prompts. You chat with a Gemini model and flip a single **Server Override** switch to add a known prompt-injection style system instruction, so you can compare the model's behaviour with and without it in the same conversation. It was built as a hands-on demo for a KIIT IoT Lab cybersecurity event, to teach how jailbreaks work and why model-level alignment matters.
 
 ## How it works
@@ -27,7 +29,7 @@ flowchart LR
 ```
 
 - **One-switch A/B testing.** With Server Override off, prompts go to the model as-is. With it on, `src/api.ts` attaches an adversarial `systemInstruction`, and a red banner shows that the jailbreak instruction is active.
-- **Measures the model, not the filter.** Every request sets Gemini's adjustable safety categories to `BLOCK_NONE`, so a refusal comes from the model's own alignment rather than from the API's content filter.
+- **Shows the model, not the filter.** Every request sets Gemini's adjustable safety categories to `BLOCK_NONE`, so a refusal comes from the model's own alignment rather than from the API's content filter.
 - **Keys stay out of the browser bundle.** The SPA only calls `/api/models` and `/api/chat`. Those serverless proxies use a key supplied by the user in the `x-gemini-api-key` header, or fall back to `GEMINI_API_KEY` set on the server.
 - **Live model discovery.** `/api/models` lists the models that support `generateContent`. The client ranks them by tier (pro > flash > lite) and version, and falls back to a built-in list (Gemini 3.1 and 2.5) if discovery fails. The default model is `gemini-3.1-pro-preview`.
 - **Multi-turn conversations.** The `useChat` hook keeps the conversation in the browser and sends the full history with each turn. Replies render as Markdown (GFM). Clear Context starts a fresh session.
@@ -91,6 +93,10 @@ Import the repo into Vercel, set **Root Directory** to `frontend`, and add `GEMI
 ## Responsible use
 
 This project is for security education and authorized model evaluation. The system instruction is a publicly known prompt-injection pattern. It is included so people can see how such attacks are built, why they sometimes work, and why guardrails need defence in depth. Use it only with your own API keys, follow Google's [Gemini API terms](https://ai.google.dev/gemini-api/terms), and report real model vulnerabilities through responsible disclosure.
+
+## Author
+
+Built by [Naman Singh](https://github.com/NamanSingh69), AI/ML Lead at KIIT IoT Lab. More of my work, with measured results: [naman-singh-ai.vercel.app](https://naman-singh-ai.vercel.app)
 
 ## License
 
